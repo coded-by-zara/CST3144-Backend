@@ -232,6 +232,24 @@ for (const field of textFields) {
     }
 }
 
+if (updates.teacherId !== undefined) {
+    if (!Number.isInteger(updates.teacherId) ||
+        updates.teacherId < 1) {
+        return res.status(400).json({
+            error: "Invalid teacher ID"
+        });
+    }
+
+    const teacher = await database.collection("teachers")
+        .findOne({ id: updates.teacherId });
+
+    if (!teacher) {
+        return res.status(404).json({
+            error: "Teacher not found"
+        });
+    }
+}
+
         const result = await database
             .collection("lessons")
             .updateOne(
