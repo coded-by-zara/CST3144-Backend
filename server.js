@@ -30,6 +30,24 @@ const client = new MongoClient(process.env.MONGODB_URI);
 
 let database;
 
+// Health check endpoint
+app.get("/health", async (req, res) => {
+    try {
+        await database.command({ ping: 1 });
+
+        res.status(200).json({
+            status: "healthy",
+            service: "SmartSteps API",
+            database: "connected"
+        });
+    } catch (error) {
+        res.status(503).json({
+            status: "unhealthy",
+            database: "unavailable"
+        });
+    }
+});
+
 // GET all lessons from MongoDB
 app.get("/lessons", async (req, res) => {
     try {
