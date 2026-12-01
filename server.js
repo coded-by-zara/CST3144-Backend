@@ -1,4 +1,10 @@
 require("dotenv").config();
+
+// Validate required environment variables
+if (!process.env.MONGODB_URI || !process.env.DB_NAME) {
+    console.error("Missing required database configuration.");
+    process.exit(1);
+}
 const cors = require("cors");
 const express = require("express");
 const { MongoClient } = require("mongodb");
