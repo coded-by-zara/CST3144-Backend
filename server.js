@@ -220,6 +220,18 @@ if (updates.price !== undefined &&
     });
 }
 
+const textFields = ["topic", "location", "image"];
+
+for (const field of textFields) {
+    if (updates[field] !== undefined &&
+        (typeof updates[field] !== "string" ||
+         updates[field].trim() === "")) {
+        return res.status(400).json({
+            error: `Invalid ${field}`
+        });
+    }
+}
+
         const result = await database
             .collection("lessons")
             .updateOne(
