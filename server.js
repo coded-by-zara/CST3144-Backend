@@ -170,6 +170,12 @@ app.put("/lessons/:id", async (req, res) => {
         const lessonId = Number(req.params.id);
         const updates = req.body;
 
+        if (!updates || typeof updates !== "object" || Array.isArray(updates)) {
+    return res.status(400).json({
+        error: "Invalid request body"
+    });
+}
+
         // Validate lesson ID
 if (!Number.isInteger(lessonId) || lessonId <= 0) {
     return res.status(400).json({
